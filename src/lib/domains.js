@@ -84,8 +84,9 @@ const DS = (() => {
   }
 
   /** Redirige l'onglet actif (ou en ouvre un nouveau) vers le domaine. */
-  async function redirect(domain, { newTab = false } = {}) {
-    const tab = await activeTab();
+  async function redirect(domain, { newTab = false, tab: givenTab } = {}) {
+    // Firefox 126+ fournit l'onglet ayant reçu le raccourci : on l'utilise en priorité.
+    const tab = givenTab || (await activeTab());
     const url = buildTarget(tab ? tab.url : "", domain);
     if (newTab || !tab) {
       await browser.tabs.create({ url, index: tab ? tab.index + 1 : undefined });

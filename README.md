@@ -20,13 +20,16 @@ Exemple : depuis `https://prod.example.com/clients/42?tab=1`, un clic sur
 | Action | Raccourci par défaut |
 | --- | --- |
 | Ouvrir la popup | `Alt+Shift+D` |
-| Domaine suivant / précédent | `Alt+Shift+→` / `Alt+Shift+←` |
-| Domaine n°1 à n°4 | `Alt+Shift+1` … `Alt+Shift+4` |
+| Domaine suivant / précédent | `Alt+Shift+N` / `Alt+Shift+P` |
+| Domaine n°1 à n°4 | `Alt+Shift+J`, `K`, `L`, `M` |
 | Domaine n°5 à n°9 | non définis (à configurer) |
 
 Les raccourcis se modifient dans la page d'options de l'extension
 (ou dans `about:addons` → ⚙ → *Gérer les raccourcis d'extensions*).
 Les numéros correspondent à la position du domaine dans la liste.
+
+> ⚠️ Évitez les raccourcis avec chiffres sur un clavier AZERTY : `Alt+Shift+1` y équivaut à
+> `Alt+1`, raccourci natif de Firefox pour aller au 1er onglet. Évitez aussi `Ctrl+Alt+…` (= AltGr).
 
 ## Développement
 

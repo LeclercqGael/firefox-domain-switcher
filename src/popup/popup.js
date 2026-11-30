@@ -65,8 +65,10 @@
   });
 
   document.addEventListener("keydown", (e) => {
-    if (/^[1-9]$/.test(e.key) && !e.altKey) {
-      const d = domains[Number(e.key) - 1];
+    // e.code (touche physique) : fonctionne aussi en AZERTY, où "1" donne "&" sans Maj.
+    const digit = /^(?:Digit|Numpad)([1-9])$/.exec(e.code);
+    if (digit && !e.altKey) {
+      const d = domains[Number(digit[1]) - 1];
       if (d) go(d, e.ctrlKey || e.metaKey);
     } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
