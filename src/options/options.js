@@ -21,7 +21,6 @@ function btn(text, onClick, cls = "small") {
 async function persist() {
   await DS.save(domains);
   render();
-  renderShortcuts();
 }
 
 function resetForm() {
@@ -159,10 +158,15 @@ $("import").addEventListener("change", async (e) => {
 
 /* ---------- Raccourcis clavier ---------- */
 
+let shortcutsRenderId = 0;
+
 async function renderShortcuts() {
+  const renderId = ++shortcutsRenderId;
   const tbody = document.querySelector("#shortcuts tbody");
-  tbody.replaceChildren();
   const commands = await browser.commands.getAll();
+  // Un rendu plus récent a été lancé pendant l'attente : on abandonne celui-ci.
+  if (renderId !== shortcutsRenderId) return;
+  const rows = [];
   const order = (n) => (n === "_execute_action" ? 0 : n === "redirect-next" ? 1 : n === "redirect-prev" ? 2 : 3 + Number(n.split("-")[1]));
   commands.sort((a, b) => order(a.name) - order(b.name));
 
@@ -205,8 +209,9 @@ async function renderShortcuts() {
       status
     );
     tr.append(tdName, tdInput, tdAct);
-    tbody.append(tr);
+    rows.push(tr);
   }
+  tbody.replaceChildren(...rows);
 }
 
 /** Convertit une combinaison de touches pressée en chaîne compatible browser.commands. */
