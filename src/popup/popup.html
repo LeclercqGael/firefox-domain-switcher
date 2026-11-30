@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="current" id="current" title="Origine courante"></div>
+    <button id="settings" class="icon" title="Gérer les domaines">⚙</button>
+  </header>
+  <ul id="list"></ul>
+  <p id="empty" hidden>Aucun domaine enregistré. <a href="#" id="add">Ajouter des domaines</a></p>
+  <footer>Clic : rediriger · Ctrl/clic milieu : nouvel onglet · Touches 1–9</footer>
+  <script src="../lib/domains.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

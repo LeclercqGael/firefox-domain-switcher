@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Domain Switcher – Options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>Domain Switcher</h1>
+
+    <section>
+      <h2>Domaines</h2>
+      <p class="hint">Format : <code>http(s)://hôte:port</code>. Le même hôte peut être enregistré plusieurs fois avec des ports différents.</p>
+      <form id="form">
+        <input id="f-origin" placeholder="https://mon-serveur:8443" required>
+        <input id="f-label" placeholder="Libellé (optionnel) – ex. Recette">
+        <input id="f-color" type="color" value="#4299e1" title="Couleur">
+        <button type="submit" id="f-submit">Ajouter</button>
+        <button type="button" id="f-cancel" hidden>Annuler</button>
+      </form>
+      <p id="error" class="error" hidden></p>
+      <table id="table">
+        <thead><tr><th>#</th><th></th><th>Libellé</th><th>Adresse</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="empty" class="hint" hidden>Aucun domaine pour l'instant.</p>
+      <div class="row">
+        <button id="export">Exporter (JSON)</button>
+        <label class="button">Importer (JSON)<input type="file" id="import" accept="application/json" hidden></label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Raccourcis clavier</h2>
+      <p class="hint">Les raccourcis « domaine n°X » correspondent à la position dans la liste ci-dessus.
+        Exemples valides : <code>Alt+Shift+1</code>, <code>Ctrl+Alt+P</code>, <code>Ctrl+Shift+F5</code>.
+        Laisser vide pour désactiver. Vous pouvez aussi les gérer dans <em>about:addons → ⚙ → Gérer les raccourcis d'extensions</em>.</p>
+      <table id="shortcuts">
+        <thead><tr><th>Action</th><th>Raccourci</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="../lib/domains.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
